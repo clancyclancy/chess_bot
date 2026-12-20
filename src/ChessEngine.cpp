@@ -1040,7 +1040,7 @@ int ChessEngine::evaluatePawnStructure(PieceColor sideToMove) const
             if (!passed) break;
 
             // white pawn starts from row and moves up towards row 0
-            for (int r = row; r > 0; r--)
+            for (int r = row - 1; r > 0; r--)
             {
                 const Piece& p = board.getPieceConst(r, f);
                 if (!p.isEmpty() &&
