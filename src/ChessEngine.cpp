@@ -1618,7 +1618,7 @@ void ChessEngine::getOrderedMoves(std::vector<Move>& moves, int ply) const
         // If there is a capture, use MVV-LVA
         // otherwise use killer moves   
         // then history heuristic   
-        if (move == moveOrderingPreviousBestMove)
+        if (ply== 0 && move == moveOrderingPreviousBestMove)
         {
             score = MOVE_ORDERING_PREVIOUS_BEST_MOVE;
         }
