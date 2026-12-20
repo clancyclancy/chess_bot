@@ -2244,7 +2244,7 @@ int ChessEngine::SEE(const Move& move) const
 }
 
 
-void ChessEngine::getAllAttackersOfSquare(int toRow, int toCol, Board passedInBoard, std::vector<Piece>& whiteAttackPieces,  std::vector<Piece>& blackAttackPieces ) const
+void ChessEngine::getAllAttackersOfSquare(int toRow, int toCol, Board& passedInBoard, std::vector<Piece>& whiteAttackPieces,  std::vector<Piece>& blackAttackPieces ) const
 {
     
     // from the capture square, look for all attackers and defenders
