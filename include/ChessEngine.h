@@ -74,7 +74,8 @@ struct ResponseData
                 isCheck(false), 
                 isCheckmate(false), 
                 isStalemate(false),         
-                currentTurn(PieceColor::WHITE) 
+                currentTurn(PieceColor::WHITE),
+                eval(0)
                 {        
                 }
 };
