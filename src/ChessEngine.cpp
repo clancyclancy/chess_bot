@@ -2172,7 +2172,10 @@ int ChessEngine::SEE(const Move& move) const
         depth++;
 
         if (depth >= 16)
-            break; 
+        {   
+            depth--; 
+            break;
+        } 
 
         gain[depth] = pieceValue(pieceToBeCaptured) - gain[depth - 1];
 
@@ -2228,13 +2231,13 @@ int ChessEngine::SEE(const Move& move) const
     //     // -gain[i+1] is the value if the continues and lets the opponent reply
     //     gain[d] = std::max( gain[d], -gain[d + 1]);
     // }
-    while (depth > 1)
-    {
-        depth--;
+    while (depth > 0)
+    {        
         if (gain[depth-1] > -1*gain[depth])
         {
             gain[depth-1] = -1*gain[depth];
         }
+        depth--;
     }
 
     return gain[0];
